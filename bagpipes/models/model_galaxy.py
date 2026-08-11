@@ -498,9 +498,16 @@ class model_galaxy(object):
             dust_spectrum = spectrum*trans
             dust_spectrum_bc = spectrum_bc*trans
 
-            dust_flux += np.trapz(spectrum - dust_spectrum, x=self.wavelengths)
-            dust_flux += np.trapz(spectrum_bc - dust_spectrum_bc,
-                                  x=self.wavelengths) * (1.0 - fesc)
+            # CJP added the try/except
+            try : 
+                dust_flux += np.trapz(spectrum - dust_spectrum, x=self.wavelengths)
+                dust_flux += np.trapz(spectrum_bc - dust_spectrum_bc,
+                                    x=self.wavelengths) * (1.0 - fesc)
+            except AttributeError :
+                dust_flux += np.trapezoid(spectrum - dust_spectrum, x=self.wavelengths)
+                dust_flux += np.trapezoid(spectrum_bc - dust_spectrum_bc,
+                                    x=self.wavelengths) * (1.0 - fesc)
+                
 
             spectrum = (dust_spectrum + dust_spectrum_bc*(1.0 - fesc)
                         + spectrum_bc_f100*fesc)

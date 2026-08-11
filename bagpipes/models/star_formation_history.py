@@ -49,7 +49,10 @@ class star_formation_history:
     def __init__(self, model_components, log_sampling=0.0025):
 
         self.hubble_time = utils.age_at_z[utils.z_array == 0.]
-
+        # CJP added:
+        if isinstance(self.hubble_time, (list, np.ndarray)) :
+            self.hubble_time = utils.age_at_z[utils.z_array == 0.][0]
+            
         # Set up the age sampling for internal SFH calculations.
         log_age_max = np.log10(self.hubble_time)+9. + 2*log_sampling
         self.ages = np.arange(6., log_age_max, log_sampling)
